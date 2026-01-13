@@ -70,10 +70,3 @@ The notebook successfully produced:
 
 The Docker environment is now functional and reproducible.  
 The R Notebook runs successfully inside the container and produces the expected outputs.
-
----
-
-## Outlook  
-
-Next step:  
-Begin **Unit 4 — Plagiarism & Academic Integrity** and document it as the next journal entry.
