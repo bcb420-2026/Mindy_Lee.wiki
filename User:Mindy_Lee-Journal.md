@@ -1,6 +1,7 @@
 # Course Journal
 
-Placeholder text: I will add dated journal entries here as I work through the Journal unit.
+## Entries
+- [[Set Up & Docker Image + Basic R Notebook]]
 
 ---
 
