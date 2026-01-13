@@ -11,7 +11,7 @@
 
 ## Subpages
 - [Journal](User:Mindy_Lee-Journal)
-- [insights!](User:Mindy_Lee-insights!)
+- [insights!](https://github.com/bcb420-2026/Mindy_Lee/wiki/User:Mindy_Lee-insights!)
 
 [Category:BCB420-2026](Category:BCB420-2026)
 
