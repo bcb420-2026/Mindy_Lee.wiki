@@ -1,4 +1,4 @@
-# Somin (Mindy) Lee
+# Hi! I'm Mindy Lee
 
 ## Program
 - Major: Computer Engineering
