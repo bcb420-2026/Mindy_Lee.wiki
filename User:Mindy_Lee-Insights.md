@@ -1,6 +1,6 @@
-# insights!
+# Insights
 
-Placeholder text: I will add short insights here as I work through the insights! unit.
+Placeholder text: I will add short insights here as I work through the insights
 
 ---
 
