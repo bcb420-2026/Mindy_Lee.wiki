@@ -10,8 +10,8 @@
 - Email: somindy.lee@mail.utoronto.ca
 
 ## Subpages
-- [Journal](User:Mindy_Lee/Journal)
-- [insights!](User:Mindy_Lee/insights!)
+- [Journal](User:Mindy_Lee-Journal)
+- [insights!](User:Mindy_Lee-insights!)
 
 [Category:BCB420-2026](Category:BCB420-2026)
 
