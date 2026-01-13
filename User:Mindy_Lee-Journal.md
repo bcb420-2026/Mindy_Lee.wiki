@@ -11,9 +11,6 @@ Set up a course-compatible Docker environment and verify it by running a basic R
 
 ---
 
-## Time Estimate  
-**Estimated:** 2 h  
-**Actual:** 3 h  
 **Started:** 2026-01-09  
 **Completed:** 2026-01-09  
 
