@@ -107,7 +107,6 @@ git subtree add --prefix=in_class_exercises/using_geometadb external main --squa
 - Set the RStudio working directory to the **bookdown root directory**  
 - Rendered the book using:
 
-```r
 bookdown::render_book(".")
 
 ## GEOmetadb Exploration
