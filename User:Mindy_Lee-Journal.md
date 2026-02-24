@@ -4,6 +4,7 @@
 - [1. Set Up & Docker Image + Basic R Notebook](#1-set-up--docker-image--basic-r-notebook)
 - [2. In-Class Exercise: Finding Expression Data with GEOmetadb (Bookdown)](#2-in-class-exercise-finding-expression-data-with-geometadb-bookdown)
 - [3. Dataset Selection for Assignment #1 (A1)](#3-dataset-selection-for-assignment-1-a1)
+- [4. Annotation Sources](#4-annotation-sources)
 
 # 1. Set Up & Docker Image + Basic R Notebook
 **Date:** 2026-01-09  
@@ -233,3 +234,59 @@ This dataset was selected because it addresses a biologically meaningful disease
 ## Conclusion  
 
 A suitable dataset has been selected and documented on the student wiki. The dataset meets all course requirements and will be used as the foundation for data cleaning, normalization, differential expression analysis, and biological interpretation in subsequent assignments.
+
+---
+
+# 4. Annotation Sources
+
+**Date**: 2026-02-21
+
+## Objective
+Identify and document a functional annotation resource for human genes that provides data.
+
+---
+
+**Started**: 2026-02-21
+**Completed**: 2026-02-23
+
+Annotation Resource: The Human Protein Atlas (HPA)
+
+---
+
+## Data Overview
+
+The Human Protein Atlas (HPA) provides spatial and functional annotations of the human proteome. Unlike simple pathway lists, it offers high-resolution visual and quantitative data on:
+
+- Tissue Specificity: Expression levels across 44+ normal human tissues.
+
+- Subcellular Localization: Pinpointing where a protein resides (e.g., mitochondria, nucleus).
+
+- Disease Status: Specifically focusing on protein expression changes in various cancers and pathology.
+
+---
+
+## Publication & Maintenance
+- Publication: The project was launched in 2005. Its primary hallmark paper, "Tissue-based map of the human proteome," was published in the journal Science (Uhlén M, et al., 2015).
+
+- Updates: This is a regularly updated resource. Major version releases typically occur annually (e.g., Version 25 was released in late 2025), incorporating new antibody validations and single-cell transcriptomics data.
+
+---
+
+## Data Access & Format
+- Location: Data is available at [proteinatlas.org](https://www.google.com/search?q=https://www.proteinatlas.org/about/download&authuser=2).
+
+- Formats: Data is released in several standard formats:
+
+- TSV (Tab-Separated Values): For bulk expression and metadata tables.
+
+- XML/JSON: For structured programmatic access to individual gene entries.
+
+- RDF: For linked-data integration.
+
+- Identifiers: The resource is primarily organized around Ensembl Gene IDs (ENSG), but also maps to HGNC Symbols, UniProt IDs, and specific Antibody IDs.
+
+---
+
+## Conclusion
+
+The Human Protein Atlas is an essential resource for validating whether a gene identified in an RNA-seq pipeline (like GSE173955) is actually expressed at the protein level in the specific tissue of interest.
