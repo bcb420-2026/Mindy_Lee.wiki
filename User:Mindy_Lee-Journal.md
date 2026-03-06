@@ -273,7 +273,7 @@ The Human Protein Atlas (HPA) provides spatial and functional annotations of the
 ---
 
 ## Data Access & Format
-- Location: Data is available at [proteinatlas.org](https://www.google.com/search?q=https://www.proteinatlas.org/about/download&authuser=2).
+- Location: Data is available at Location: https://www.proteinatlas.org/about/download
 
 - Formats: Data is released in several standard formats:
 
