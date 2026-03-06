@@ -268,7 +268,7 @@ The Human Protein Atlas (HPA) provides spatial and functional annotations of the
 ## Publication & Maintenance
 - Publication: The project was launched in 2005. Its primary hallmark paper, "Tissue-based map of the human proteome," was published in the journal Science (Uhlén M, et al., 2015).
 
-- Updates: This is a regularly updated resource. Major version releases typically occur annually (e.g., Version 25 was released in late 2025), incorporating new antibody validations and single-cell transcriptomics data.
+- Updates: This is a regularly updated resource. Major version releases typically occur annually (e.g., Version 25 was released in late 2025), incorporating new antibody validations and single-cell transcriptomics data. It also says on their FAQ online that they update it 1-2 times every year.
 
 ---
 
