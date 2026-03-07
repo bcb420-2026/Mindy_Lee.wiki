@@ -255,13 +255,11 @@ Annotation Resource: The Human Protein Atlas (HPA)
 
 ## Data Overview
 
-The Human Protein Atlas (HPA) provides spatial and functional annotations of the human proteome. Unlike simple pathway lists, it offers high-resolution visual and quantitative data on:
+The Human Protein Atlas (HPA) provides spatial and functional annotations of the human proteome. Unlike simple pathway lists, it offers high-resolution visual and quantitative data on protein expression patterns across tissues and cell types. Data sources include antibody-based immunohistochemistry, bulk RNA sequencing (GTEx), and single-cell transcriptomics.
 
 - Tissue Specificity: Expression levels across 44+ normal human tissues.
-
 - Subcellular Localization: Pinpointing where a protein resides (e.g., mitochondria, nucleus).
-
-- Disease Status: Specifically focusing on protein expression changes in various cancers and pathology.
+- Disease Status: Protein expression changes in various cancers and pathological states.
 
 ---
 
