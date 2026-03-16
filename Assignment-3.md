@@ -26,3 +26,28 @@ For figures I used the annotated Cytoscape network rather than the raw enrichmen
 The GSEA vs ORA comparison table was a late addition — I originally planned to describe the comparison verbally, but I found during practice runs that having the table as a reference point made it much easier to be concise. It also made the shared GPCR/chemokine finding feel more meaningful when you can see side by side that both methods independently converged on it.
  
 ---
+
+## What I Cut and Why
+ 
+Practicing the presentation consistently put me at 9–10 minutes, so there was a real editing process. The things that got cut:
+ 
+- Individual pathway deep-dives beyond the top three themes (too much detail for the time)
+- The raw enrichment map figure (replaced by annotated version)
+- Code and specific parameter justifications beyond the key values — I kept tool versions and critical thresholds but didn't go through every default setting
+- A longer discussion of the keratinization finding, which I felt warranted caution rather than extended analysis given the contamination question
+ 
+The things I kept even when I considered cutting them were the volcano plot and the GSEA running enrichment score plot. Both feel like overhead, but I think they do real work — the volcano plot immediately communicates *why* GSEA was necessary, and the running enrichment score plot gives the audience something concrete to look at when I describe what NES actually means.
+ 
+---
+ 
+## Biological Takeaways
+ 
+The finding I felt most confident about was the chemokine signature — CXCL10, CCL8, CCL13, CCR8 upregulation is consistent with Prasse et al. 2018 and Luzina et al. 2013, so having the pipeline independently recover that was reassuring. The olfactory receptor enrichment was initially surprising to me, but after reading Flegel et al. 2013 on ectopic OR expression in immune cells it made more sense, and the leading edge composition (245/252 canonical OR-prefix genes) made me confident it wasn't a statistical artefact.
+ 
+The mRNA splicing and translation suppression was the finding I found most novel and hardest to contextualize. A global downregulation of processing machinery in IPF macrophages points to metabolic reprogramming under chronic fibrotic stress, which connects to Bagnall 2022, but it's also the kind of broad result that's hard to act on without follow-up experiments. I flagged it as novel rather than conclusive, which felt like the right scientific posture.
+ 
+Keratinization I left with an explicit caveat about possible BAL contamination. I think being upfront about the limitations of a finding is more credible than presenting everything at the same level of confidence.
+ 
+---
+ 
+*Overall this assignment made me think harder about scientific communication than any of the analysis steps did. The analysis is the easy part — deciding what to say, in what order, to whom, and for how long is where the real work is.*
