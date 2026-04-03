@@ -15,8 +15,7 @@ subtype.
 
 ## Methods
 
-**Tool:** GSEA Desktop Application (Broad Institute)
-(https://www.gsea-msigdb.org/gsea/index.jsp)
+**Tool:** fgsea R package (Bioconductor)
 
 **Analysis type:** GSEAPreranked
 
@@ -24,14 +23,18 @@ subtype.
 
 | Parameter | Value |
 |---|---|
-| Ranked list | mesenchymal_vs_immuno_rank.rnk |
+| Ranked list | MesenvsImmuno_RNASeq_ranks.rnk |
 | Gene set database | Baderlab geneset collection (September 1, 2025) |
+| GMT file | Human_GOBP_AllPathways_noPFOCR_no_GO_iea_September_01_2025_symbol.gmt |
 | Gene set content | GO Biological Process (no IEA) + Pathways |
 | Maximum geneset size | 200 |
 | Minimum geneset size | 15 |
 | Permutation type | Gene set permutation |
 | Enrichment statistic | Weighted (default) |
 | Number of permutations | 1000 |
+| Total genes in rank file | 15,194 |
+| Total gene sets loaded | 18,971 |
+| Significant gene sets (FDR < 0.25) | 2,869 |
 
 ---
 
@@ -46,7 +49,7 @@ us to use any ranking metric (e.g. signal-to-noise, log fold change, t-statistic
 GSEA needing to recompute it, making it flexible and appropriate when a comparison has already
 been performed.
 
-### Baderlab Geneset Collection
+### Baderlab Geneset Collection (September 1, 2025)
 The Baderlab collection is specifically curated to reduce redundancy between gene sets, which
 is a known problem with raw GO or pathway databases where highly similar terms can dominate
 results. It combines GO Biological Process and curated pathway databases (Reactome, WikiPathways,
@@ -82,98 +85,139 @@ distribution for calculating p-values and FDR.
 
 ## Question 2: Top Gene Sets and Results
 
-> **Important note:** The exact numerical values below (p-value, ES, NES, FDR, leading edge
-> count, top gene) must be filled in from your own GSEA output. The values marked with
-> **[FILL IN]** are placeholders. The expected biological patterns described are accurate
-> and can guide your interpretation.
-
----
-
 ### Top Gene Set: Mesenchymal Subtype (Positive Enrichment Score)
-
-**Expected top pathway:** Something related to extracellular matrix organization, EMT
-(epithelial-mesenchymal transition), TGF-beta signaling, or stromal/fibroblast biology.
-Representative examples: *HALLMARK_EPITHELIAL_MESENCHYMAL_TRANSITION*,
-*EXTRACELLULAR_MATRIX_ORGANIZATION*, *TGF_BETA_SIGNALING*, or a collagen-related pathway.
 
 | Metric | Value |
 |---|---|
-| Gene Set Name | [FILL IN from GSEA output — positive NES side] |
-| p-value | [FILL IN] |
-| Enrichment Score (ES) | [FILL IN — will be positive, likely 0.6–0.9] |
-| Normalized ES (NES) | [FILL IN — will be positive, likely 1.8–2.5] |
-| FDR q-value | [FILL IN — ideally < 0.25, often < 0.05] |
-| Genes in Leading Edge | [FILL IN — typically 20–80 genes] |
-| Top Gene in Leading Edge | [FILL IN — likely a collagen, fibronectin, or TGF-β related gene e.g. COL1A1, FN1, TGFB1, VCAN] |
+| Gene Set Name | HALLMARK_EPITHELIAL_MESENCHYMAL_TRANSITION |
+| Source | MSigDB Hallmarks |
+| Gene Set Size | 152 |
+| Nominal p-value | 0.0011 |
+| Enrichment Score (ES) | 0.863 |
+| Normalized ES (NES) | 2.599 |
+| FDR q-value | 0.0238 |
+| Genes in Leading Edge | 85 |
+| Top Gene in Leading Edge | FBN1 |
+
+#### Leading Edge Genes
+FBN1, COL16A1, SPARC, COL1A2, TIMP3, LOXL2, CALD1, COL1A1, ECM2, COL3A1, LOXL1,
+THBS1, MMP2, VCAN, CDH11, FSTL1, MMP14, COL5A2, IGFBP4, ACTA2, SNAI2, THBS2, LOX,
+CYR61, CTGF, ADAM12, MATN3, PMP22, HTRA1, PCOLCE, DCN, SFRP4, RGS4, INHBA, SPOCK1,
+SLIT2, SLIT3, FSTL3, COL4A2, BMP1, CTHRC1, COL4A1, GPC1, GEM, EDIL3, CXCL12, NID2,
+COL5A3, PRRX1, FBLN2, MXRA5, SCG2, SDC1, FAP, MFAP5, COMP, COL12A1, COL8A2, PLOD1,
+CALU, DPYSL3, CRLF1, TGFBI, MGP, TPM1, FBLN5, POSTN, NTM, VEGFC, BASP1, ITGA2,
+GREM1, THY1, NT5E, PCOLCE2, SGCD, RHOB, LAMA1, PTHLH, GADD45B, VCAM1, GAS1, ITGB1,
+FERMT2, GLIPR1
 
 #### Interpretation
-The mesenchymal subtype is characterized by high stromal content, activation of
-epithelial-to-mesenchymal transition (EMT), extracellular matrix remodeling, and
-angiogenesis. The top enriched gene set reflects this biology. The leading edge genes
-represent the core subset of the gene set that most drives the enrichment — these are
-the genes at the top of the ranked list that contribute most to the enrichment score
-before it reaches its peak. The top gene (highest ranked within the leading edge) is the
-single gene most strongly and specifically associated with the mesenchymal phenotype
-within that pathway.
+The top enriched gene set for the mesenchymal subtype is the Epithelial-Mesenchymal
+Transition (EMT) hallmark gene set, which is highly consistent with what is known about
+this ovarian cancer subtype. The mesenchymal subtype is characterized by high stromal
+content, activation of EMT programs, extracellular matrix remodeling, and cancer-associated
+fibroblast infiltration.
+
+The top gene **FBN1** (Fibrillin-1) encodes a large extracellular matrix glycoprotein and
+is a core structural component of microfibrils. Its position at the top of the leading edge
+indicates it is the gene most strongly and specifically associated with the mesenchymal
+phenotype within this gene set. FBN1 is well established as a marker of mesenchymal and
+stromal cell identity and is consistent with the high extracellular matrix remodeling
+activity seen in the mesenchymal subtype.
+
+The leading edge of 85 genes represents the core subset of the EMT gene set that drives
+the enrichment signal — these are the genes ranked highest in the mesenchymal direction
+that collectively account for the enrichment score peak. This leading edge is the most
+biologically meaningful output of the analysis, as it identifies which specific EMT genes
+are most active in the mesenchymal subtype.
+
+A NES of 2.599 is a strong enrichment score, and an FDR of 0.0238 indicates this result
+is highly statistically significant and unlikely to be a false positive.
 
 ---
 
 ### Top Gene Set: Immunoreactive Subtype (Negative Enrichment Score)
 
-**Expected top pathway:** Something related to immune response, T cell activation,
-cytokine signaling, antigen presentation, or interferon response.
-Representative examples: *ADAPTIVE_IMMUNE_RESPONSE*, *T_CELL_ACTIVATION*,
-*INTERFERON_GAMMA_SIGNALING*, *ANTIGEN_PROCESSING_AND_PRESENTATION*.
-
 | Metric | Value |
 |---|---|
-| Gene Set Name | [FILL IN from GSEA output — negative NES side] |
-| p-value | [FILL IN] |
-| Enrichment Score (ES) | [FILL IN — will be negative, likely -0.6 to -0.9] |
-| Normalized ES (NES) | [FILL IN — will be negative, likely -1.8 to -2.5] |
-| FDR q-value | [FILL IN — ideally < 0.25, often < 0.05] |
-| Genes in Leading Edge | [FILL IN — typically 20–80 genes] |
-| Top Gene in Leading Edge | [FILL IN — likely an immune marker e.g. CD3D, CXCL10, GZMB, PRF1, IFNG] |
+| Gene Set Name | HALLMARK_INTERFERON_ALPHA_RESPONSE |
+| Source | MSigDB Hallmarks |
+| Gene Set Size | 82 |
+| Nominal p-value | 0.0052 |
+| Enrichment Score (ES) | -0.853 |
+| Normalized ES (NES) | -2.925 |
+| FDR q-value | 0.0245 |
+| Genes in Leading Edge | 59 |
+| Top Gene in Leading Edge | SAMD9 |
+
+#### Leading Edge Genes
+GBP4, PSME2, TAP1, PSMB8, UBE2L6, IRF1, NMI, PLSCR1, IFI35, BATF2, IRF9, CXCL11,
+IFIH1, HLA-C, TRIM21, B2M, IFI30, PARP12, RTP4, ISG15, LAP3, USP18, SP110, IFI27,
+IFIT3, IFIT2, IFI44, CD74, OASL, LAMP3, IFI44L, OAS1, PARP14, IRF7, ISG20, CMPK2,
+IL15, IRF2, NUB1, CASP8, TMEM140, DHX58, SAMD9L, MX1, CSF1, RNF31, GBP2, MOV10,
+TDRD7, SLC25A28, HERC6, ADAR, UBA7, EIF2AK2, GMPR, IFITM1, RSAD2, EPSTI1, SAMD9
 
 #### Interpretation
-The immunoreactive subtype is defined by robust immune cell infiltration, particularly
-cytotoxic T lymphocytes and NK cells, Th1 cytokine signaling, and active antigen
-presentation. A negative enrichment score means these gene sets are enriched at the
-**bottom** of the ranked list — i.e. they are highly expressed in the immunoreactive
-subtype relative to mesenchymal. The leading edge for a negatively enriched gene set
-consists of the genes at the bottom of the ranked list that drive the negative enrichment
-score. The top gene is the most extreme (most negative rank) gene within that leading edge.
+The top enriched gene set for the immunoreactive subtype is the Interferon Alpha Response
+hallmark gene set. A negative NES means this gene set is enriched at the **bottom** of the
+ranked list — these genes are most highly expressed in the immunoreactive subtype relative
+to the mesenchymal subtype. This is entirely consistent with the known biology of the
+immunoreactive subtype, which is defined by robust immune cell infiltration and active
+cytokine signaling.
+
+The interferon alpha response reflects the highly activated immune microenvironment of the
+immunoreactive subtype, where interferon signaling drives expression of antigen presentation
+machinery, cytokine production, and immune effector activity. This also connects directly
+to the g:Profiler analysis from the previous journal entry, where immune system processes
+dominated the enrichment results for this same gene signature.
+
+The top gene **SAMD9** (Sterile Alpha Motif Domain Containing 9) is a potent
+interferon-stimulated gene involved in innate antiviral defense and inflammation
+suppression. It is strongly induced by type I interferons including interferon alpha,
+making it a biologically appropriate top hit for this gene set. Multiple other leading
+edge genes further support the interferon signature: GBP4, IRF1, IRF2, IRF7, IRF9
+(interferon regulatory factors), ISG15, IFIT2, IFIT3, IFI44, IFI44L (classical
+interferon-stimulated genes), and TAP1, PSMB8, HLA-C, B2M (antigen presentation
+machinery).
+
+The leading edge of 59 genes represents the core interferon-response genes most
+responsible for driving the enrichment signal in the immunoreactive direction. These
+genes are the most biologically relevant targets for understanding what distinguishes
+immunoreactive from mesenchymal tumors at the pathway level.
+
+A NES of -2.925 is a very strong enrichment score (stronger in magnitude than the
+mesenchymal result), and an FDR of 0.0245 indicates extremely high statistical confidence
+in this finding.
 
 ---
 
-## How to Find These Values in GSEA
+## Connecting the Two Results
 
-1. After the run completes, click **"Enrichment results in html"** in the GSEA output panel.
-2. The results page shows two tables: **"Enriched in phenotype: positive"** (mesenchymal)
-   and **"Enriched in phenotype: negative"** (immunoreactive).
-3. The top row of each table is your answer for Q2.
-4. Click on the gene set name to open the enrichment plot.
-5. The **leading edge** gene count is listed below the enrichment plot, and the genes are
-   listed in the Leading Edge Analysis tab.
-6. The **top gene** is the first gene listed in the leading edge subset (highest-ranked gene
-   that is a member of that gene set).
+The contrast between the two top gene sets tells a clear biological story:
+
+| Feature | Mesenchymal | Immunoreactive |
+|---|---|---|
+| Top pathway | Epithelial-Mesenchymal Transition | Interferon Alpha Response |
+| ES | +0.863 | -0.853 |
+| NES | +2.599 | -2.925 |
+| FDR | 0.0238 | 0.0245 |
+| p-value | 0.0011 | 0.0052 |
+| Top gene | FBN1 (ECM structural protein) | SAMD9 (interferon-stimulated gene) |
+| Leading edge | 85 genes | 59 genes |
+| Biology | Stromal remodeling, ECM, fibroblasts | Immune activation, interferon signaling |
+
+These two pathways are biologically opposed — EMT and stromal remodeling are associated
+with immune exclusion and poor response to immunotherapy, while interferon signaling
+drives immune infiltration and antigen presentation. The GSEA results cleanly capture
+this biological contrast between the two subtypes.
 
 ---
 
 ## Summary
 
-GSEA pre-ranked analysis is a powerful method for identifying biological pathways enriched
-at either end of a ranked gene list without an arbitrary fold-change cutoff. By using:
-
-- A pre-ranked list encoding the mesenchymal vs immunoreactive contrast
-- A curated, non-redundant Baderlab geneset collection with experimentally validated
-  annotations (no IEA)
-- Geneset size limits of 15–200 to balance specificity and statistical power
-- Gene set permutation appropriate for a pre-ranked single-list analysis
-
-we can identify pathways that are systematically and significantly associated with each
-subtype rather than individual differentially expressed genes. The mesenchymal subtype is
-expected to show enrichment in stromal, ECM, and EMT-related pathways, while the
-immunoreactive subtype is expected to show enrichment in immune activation and cytotoxic
-T cell pathways — consistent with the findings from the g:Profiler analysis in the
-previous journal entry.
+GSEA pre-ranked analysis successfully identified biologically meaningful and statistically
+significant pathway enrichments for both the mesenchymal and immunoreactive ovarian cancer
+subtypes. The analysis identified EMT as the dominant biology of the mesenchymal subtype
+(NES = 2.599, FDR = 0.024) and interferon alpha signaling as the dominant biology of the
+immunoreactive subtype (NES = -2.925, FDR = 0.025). These findings are consistent with
+the established TCGA ovarian cancer subtype literature and with the g:Profiler enrichment
+results from the previous journal entry, providing convergent evidence for the biological
+identity of each subtype.
