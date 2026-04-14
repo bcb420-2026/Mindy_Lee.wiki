@@ -108,14 +108,3 @@ Significance thresholds: **FDR < 0.05** (Benjamini-Hochberg) and **|log2FC| ≥ 
 | Down-regulated in IPF | see assignment output |
 
 Results were saved as `de_results.rds` for use in Assignment 2.
-
----
-
-
-**Geistlinger — ORA gold standards**
-
-This paper proposes a rigorous benchmarking framework for gene set enrichment methods. It highlights how differences in evaluation metrics and assumptions lead to inconsistent conclusions — a useful reminder not to pick a tool just because it is popular without understanding what it actually assumes.
-
-**Reimand — Nature annotation decay**
-
-This paper shows how outdated gene annotations can produce misleading enrichment results even when methods are otherwise sound. This connects directly to the HGNC mapping step in my own workflow — using `HGNChelper` to update symbols before normalization is not just housekeeping, it directly affects which genes survive filtering and how they group in downstream pathway analysis.
