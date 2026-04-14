@@ -25,7 +25,7 @@
 - [Dataset Selection for Assignment #1](Dataset-Selection-for-Assignment-1)
 - [g:Profiler Journal](g:Profiler-Journal)
 - [GSEA Journal](GSEA-journal)
-- [In-Class Exercise: Finding Expression...](In-Class-Exercise:-Finding-Expression)
+- [In‐Class Exercise: Finding Expression Data with GEOmetadb](In‐Class-Exercise:-Finding-Expression-Data-with-GEOmetadb)
 - [Set Up & Docker Image Basic R Notebook](Set-Up-&-Docker-Image-Basic-R-Notebook)
 
 ---
