@@ -1,5 +1,5 @@
 
-## 5.1. Bookdown and render the book
+## Bookdown 
 
 Bookdown notebook from course repo.
 
@@ -16,7 +16,7 @@ bookdown::render_book(".")
 
 ---
 
-## 5.2. Dataset — GSE79544
+## Dataset — GSE79544
 
 The dataset used is **GSE79544**, a bulk RNA-seq dataset of bronchoalveolar lavage (BAL) macrophage-rich samples from IPF patients and smoking controls. It was downloaded computationally using `GEOquery` and cached locally to avoid repeated downloads.
 
@@ -33,7 +33,7 @@ Sample-to-condition assignment was done by parsing the `title` field from GEO me
 
 ---
 
-## 5.3. Identifier mapping
+## Identifier mapping
 
 Raw row names were mapped to current HUGO/HGNC symbols using `HGNChelper::checkGeneSymbols()`. Where a suggested symbol was available it replaced the original; rows with no valid symbol were dropped. Duplicate symbols were collapsed by summing raw counts, since counts are additive across transcripts targeting the same gene.
 
@@ -50,7 +50,7 @@ counts_mat <- rowsum(counts_mat, group = rownames(counts_mat))
 
 ---
 
-## 5.4. Filtering and normalization
+## Filtering and normalization
 
 Lowly expressed genes were removed with `filterByExpr()` using condition group labels. TMM normalization was then applied to correct for library size and composition bias — appropriate here because only a subset of genes are expected to differ between IPF and controls.
 
@@ -67,7 +67,7 @@ Pre- and post-normalization boxplots showed that TMM aligned median logCPM value
 
 ---
 
-## 5.5. Structure assessment (MDS + PCA)
+## Structure assessment (MDS + PCA)
 
 MDS and PCA were used to check for outliers and confirm condition-driven structure. No samples were removed — both plots showed reasonable group clustering. The originating paper (Prasse *et al.*, 2018) did not report excluding any of the 23 samples.
 
@@ -85,7 +85,7 @@ Separation between IPF and Control along the first MDS/PC axis indicates that di
 
 ---
 
-## 5.6. Differential expression (limma-voom)
+## Differential expression (limma-voom)
 
 limma-voom was used because it handles the mean-variance relationship in RNA-seq count data through observation-level precision weights, making it reliable at this sample size.
 
@@ -111,7 +111,6 @@ Results were saved as `de_results.rds` for use in Assignment 2.
 
 ---
 
-## Week 5 reading materials
 
 **Geistlinger — ORA gold standards**
 
