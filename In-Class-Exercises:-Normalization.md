@@ -107,4 +107,3 @@ Significance thresholds: **FDR < 0.05** (Benjamini-Hochberg) and **|log2FC| ≥ 
 | Up-regulated in IPF | see assignment output |
 | Down-regulated in IPF | see assignment output |
 
-Results were saved as `de_results.rds` for use in Assignment 2.
