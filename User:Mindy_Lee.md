@@ -9,9 +9,26 @@
 ## Contact
 - Email: somindy.lee@mail.utoronto.ca
 
-## Subpages
-- [Journal](https://github.com/bcb420-2026/Mindy_Lee/wiki/User:Mindy_Lee-Journal)
-- [Insights](https://github.com/bcb420-2026/Mindy_Lee/wiki/User:Mindy_Lee-Insights)
+---
+
+## 📚 Table of Contents
+
+### Personal Work
+- [Journal](User:Mindy_Lee-Journal)
+- [Insights](User:Mindy_Lee-Insights)
+
+### Coursework & Assignments
+- [Annotation Sources](Annotation-Sources)
+- [Assignment 1](Assignment-1)
+- [Assignment 2](Assignment-2)
+- [Assignment 3](Assignment-3)
+- [Dataset Selection for Assignment #1](Dataset-Selection-for-Assignment-1)
+- [g:Profiler Journal](g:Profiler-Journal)
+- [GSEA Journal](GSEA-journal)
+- [In-Class Exercise: Finding Expression...](In-Class-Exercise:-Finding-Expression)
+- [Set Up & Docker Image Basic R Notebook](Set-Up-&-Docker-Image-Basic-R-Notebook)
+
+---
 
 [Category:BCB420-2026](Category:BCB420-2026)
 
